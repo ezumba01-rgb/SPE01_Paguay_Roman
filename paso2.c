@@ -1,10 +1,11 @@
 #include <stdio.h>
-#include <windows.h>
-
+#include <unistd.h>
 int main() {
-    printf("1. Entrando en estado Dormido por 3 segundos ... \n");
-    Sleep(3000); // El proceso se suspende durante 3 segundos
+ printf("1. Entrando en estado Dormido por 3 segundos...\n");
+ alarm(3); // El sistema enviará SIGALRM en 3 segundos
+ pause(); // El proceso se duerme
 
-    printf("2. Desperté. El pause() ha terminado.\n");
-    return 0;
+ printf("2. Desperté. El pause() ha terminado.\n");
+ return 0;
 }
+
